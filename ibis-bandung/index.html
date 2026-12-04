@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposal desain · ibis Bandung Trans Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e10600;
+      --red-deep: #b10500;
+      --ink: #1c1714;
+      --cream: #fff4ea;
+      --paper: #fffdfb;
+      --sun: #ffc857;
+      --mint: #1aa6a6;
+      --berry: #ff5d73;
+      --line: #eadfd4;
+      --muted: #6d625a;
+      --radius: 28px;
+      --header: 72px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Outfit, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.5;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, .btn {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+    }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+    h1, h2, h3, .logo { font-family: Nunito, Outfit, sans-serif; letter-spacing: -0.03em; }
+
+    .docbar {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 0;
+      font-size: 0.86rem;
+    }
+    .docbar .wrap { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .modes { display: flex; background: #2c2622; border-radius: 999px; padding: 3px; }
+    .modes button {
+      background: transparent;
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+    .modes button[aria-pressed="true"] { background: var(--sun); color: var(--ink); }
+
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: var(--header);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .logo {
+      font-weight: 900;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .logo i {
+      width: 36px; height: 28px; border-radius: 8px 14px 10px 8px;
+      background: var(--red);
+      display: grid; place-items: center;
+      color: #fff; font-style: normal; font-size: 0.72rem;
+    }
+    .menu { display: flex; gap: 16px; margin-left: auto; list-style: none; padding: 0; font-weight: 600; font-size: 0.95rem; }
+    .menu a { text-decoration: none; }
+    .book {
+      background: var(--red); color: #fff; text-decoration: none;
+      padding: 10px 16px; border-radius: 999px; font-weight: 700;
+    }
+    .burger { display: none; background: transparent; font-size: 1.4rem; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      padding: 36px 0 18px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex; gap: 8px; align-items: center;
+      background: #fff; border-radius: 999px; padding: 6px 10px;
+      font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 0.95; margin: 12px 0; }
+    h1 span { color: var(--red); }
+    .lede { font-size: 1.12rem; max-width: 46ch; color: #3d342e; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .btn-ghost { background: #fff; border: 1px solid var(--ink); border-radius: 999px; padding: 10px 16px; text-decoration: none; font-weight: 700; }
+    .stats { display: flex; gap: 18px; margin-top: 22px; padding: 0; list-style: none; }
+    .stats strong { display: block; font-family: Nunito, sans-serif; font-size: 1.4rem; }
+    .stats span { color: var(--muted); font-size: 0.85rem; }
+
+    .stage {
+      background:
+        radial-gradient(circle at 20% 20%, #ffe08a, transparent 40%),
+        radial-gradient(circle at 80% 30%, #ff8a9a, transparent 35%),
+        linear-gradient(160deg, #ff5a4f, #e10600 55%, #7a120c);
+      border-radius: 36px;
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      padding: 22px;
+    }
+    .stage .tag {
+      position: absolute; background: var(--sun); color: var(--ink);
+      font-weight: 800; border-radius: 16px; padding: 8px 12px;
+      transform: rotate(-6deg); top: 22px; left: 18px;
+    }
+    .ride {
+      position: absolute; right: 24px; bottom: 24px; left: 24px;
+      background: color-mix(in srgb, #fff 16%, transparent);
+      border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+      border-radius: 22px; padding: 14px 16px;
+      display: flex; justify-content: space-between; gap: 12px; align-items: end;
+    }
+    .blob {
+      width: 180px; height: 180px; border-radius: 46% 54% 42% 58%;
+      background: #fff3; position: absolute; right: 40px; top: 70px;
+    }
+    .blob:after {
+      content: "TS";
+      position: absolute; inset: 28px;
+      border-radius: inherit; background: #fff; color: var(--red);
+      display: grid; place-items: center; font-family: Nunito, sans-serif;
+      font-weight: 900; font-size: 2rem;
+    }
+
+    section { padding: 28px 0; }
+    .sec-h { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 16px; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0; line-height: 1.05; }
+    .note { color: var(--muted); max-width: 36ch; margin: 0; }
+
+    .pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .pill {
+      background: #fff; border-radius: var(--radius); padding: 18px;
+      border: 1px solid var(--line); min-height: 160px;
+    }
+    .pill:nth-child(1) { background: #fff7d6; }
+    .pill:nth-child(2) { background: #ffe8ea; }
+    .pill:nth-child(3) { background: #e5f8f6; }
+    .pill:nth-child(4) { background: #fff; }
+    .pill b { font-family: Nunito, sans-serif; font-size: 1.15rem; display: block; margin-bottom: 6px; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid var(--line);
+      display: flex; flex-direction: column;
+    }
+    .ph {
+      aspect-ratio: 4/3;
+      background:
+        linear-gradient(180deg, transparent, #1c171455),
+        repeating-linear-gradient(135deg, #f3e6da, #f3e6da 12px, #ffe9d4 12px, #ffe9d4 24px);
+      display: flex; align-items: end; padding: 12px; color: #fff; font-weight: 700;
+    }
+    .card .body { padding: 14px 16px 16px; }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    .price { font-weight: 800; color: var(--red); }
+
+    .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; }
+    .ticket {
+      background: #fff; border-radius: 24px; padding: 18px 18px 8px;
+      border: 1px dashed #e2b4a4; position: relative;
+    }
+    .ticket + .ticket { background: #1c1714; color: #fff; border-style: solid; border-color: #1c1714; }
+    .ticket h3 { margin: 6px 0; font-size: 1.5rem; }
+    .perks { padding-left: 18px; }
+
+    .band {
+      background: var(--ink); color: #fff; border-radius: 32px; padding: 22px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: center;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips span { background: #fff2; border-radius: 999px; padding: 6px 10px; font-size: 0.88rem; }
+
+    .mosaic { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 140px 140px; gap: 8px; }
+    .mosaic .ph { border-radius: 18px; aspect-ratio: auto; height: 100%; }
+    .mosaic .wide { grid-row: 1 / span 2; }
+
+    .loc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .map {
+      border-radius: 24px; min-height: 240px;
+      background:
+        linear-gradient(#ffffff88, #ffffff88),
+        repeating-linear-gradient(0deg, #d7ebe8 0 18px, transparent 18px 36px),
+        repeating-linear-gradient(90deg, #d7ebe8 0 18px, transparent 18px 36px),
+        #cfe7ea;
+      display: grid; place-items: center; font-weight: 800;
+    }
+
+    footer.site { background: #140f0d; color: #f6efe8; padding: 28px 0 18px; margin-top: 20px; }
+    .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 16px; }
+    footer a { color: #f6efe8; }
+    .fine { opacity: .7; font-size: .82rem; margin-top: 18px; }
+
+    .wire { display: none; padding-bottom: 48px; }
+    body[data-mode="wire"] .design { display: none; }
+    body[data-mode="wire"] .wire { display: block; }
+    body[data-mode="wire"] header.site, body[data-mode="wire"] .hero-visual { filter: grayscale(1); }
+    .frame {
+      background: #fff; border: 2px solid #1c1714; border-radius: 16px; padding: 12px; margin: 14px 0 22px;
+    }
+    .frame header.f {
+      display: flex; justify-content: space-between; gap: 8px; align-items: center;
+      border-bottom: 2px solid #1c1714; margin: -12px -12px 12px; padding: 8px 12px; background: #fff7d6;
+    }
+    .box { border: 1.5px dashed #8a7b72; border-radius: 10px; padding: 8px 10px; background: #fff; min-height: 36px; font-size: .86rem; }
+    .row { display: grid; gap: 8px; margin-top: 8px; }
+    .c2 { grid-template-columns: 1fr 1fr; }
+    .c3 { grid-template-columns: 1fr 1fr 1fr; }
+    .c4 { grid-template-columns: repeat(4, 1fr); }
+    .tall { min-height: 90px; }
+    .anno { font-size: .8rem; color: #6d625a; margin: 4px 0 0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .92rem; }
+    th { background: #fff7d6; }
+
+    #menu-panel {
+      display: none;
+      position: fixed; inset: var(--header) 12px auto 12px;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; z-index: 30;
+    }
+    #menu-panel a { display: block; padding: 8px; text-decoration: none; font-weight: 700; }
+    #menu-panel:popover-open, #menu-panel.open { display: block; }
+
+    @media (max-width: 860px) {
+      .hero, .pills, .cards, .split, .band, .loc, .foot, .mosaic { grid-template-columns: 1fr; }
+      .mosaic { grid-template-rows: none; }
+      .menu { display: none; }
+      .burger { display: block; margin-left: auto; }
+      .c2, .c3, .c4 { grid-template-columns: 1fr; }
+      .stage { min-height: 320px; }
+    }
+  </style>
+</head>
+<body data-mode="design">
+  <div class="docbar">
+    <div class="wrap">
+      <span>Proposal internal · ibis Bandung Trans Studio · desain playful untuk serah terima WordPress</span>
+      <div class="modes" role="group" aria-label="Mode tampilan">
+        <button type="button" data-set="design" aria-pressed="true">Desain</button>
+        <button type="button" data-set="wire" aria-pressed="false">Wireframe</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="design">
+    <header class="site">
+      <div class="wrap nav">
+        <a class="logo" href="#atas"><i>ibis</i> Bandung Trans Studio</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+        <ul class="menu">
+          <li><a href="#kamar">Kamar</a></li>
+          <li><a href="#penawaran">Penawaran</a></li>
+          <li><a href="#main">Trans Studio</a></li>
+          <li><a href="#makan">Makan &amp; rapat</a></li>
+          <li><a href="#lokasi">Lokasi</a></li>
+        </ul>
+        <a class="book" href="#lokasi">Pesan</a>
+      </div>
+    </header>
+    <div id="menu-panel">
+      <a href="#kamar">Kamar</a>
+      <a href="#penawaran">Penawaran</a>
+      <a href="#main">Trans Studio</a>
+      <a href="#makan">Makan &amp; rapat</a>
+      <a href="#lokasi">Lokasi</a>
+    </div>
+
+    <main id="atas">
+      <div class="wrap hero">
+        <div>
+          <div class="kicker"><span class="dot"></span> Green Key · ibis terbesar di Asia</div>
+          <h1>Tidur dekat wahana. <span>Bangun, langsung main.</span></h1>
+          <p class="lede">ibis Bandung Trans Studio adalah stay yang ringan, hangat, dan dekat sekali dengan Trans Studio Bandung. Satu gedung kompleks yang sama dengan The Trans Luxury Hotel, dengan nada yang lebih playful.</p>
+          <div class="hero-actions">
+            <a class="book" href="#penawaran">Lihat paket main</a>
+            <a class="btn-ghost" href="#kamar">Pilih kamar</a>
+          </div>
+          <ul class="stats">
+            <li><strong>547</strong><span>kamar</span></li>
+            <li><strong>13</strong><span>ruang rapat</span></li>
+            <li><strong>1</strong><span>ballroom</span></li>
+          </ul>
+        </div>
+        <div class="stage hero-visual" role="img" aria-label="Arah visual hero: tamu keluarga di depan pintu wahana, warna merah ibis dan kuning tiket">
+          <div class="blob" aria-hidden="true"></div>
+          <div class="tag">Tiket wahana bisa nempel di kamar</div>
+          <div class="ride">
+            <div>
+              <div class="meta" style="color:#fff">Jl. Gatot Subroto No. 289</div>
+              <strong>Langsung di kompleks Trans Studio Bandung</strong>
+            </div>
+            <span>Foto hero 16:9</span>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="wrap">
+          <div class="sec-h">
+            <h2>Empat alasan mampir</h2>
+            <p class="note">Setara modul “Signatures” di situs sister brand, dengan bahasa yang lebih main-main.</p>
+          </div>
+          <div class="pills">
+            <article class="pill"><b>Pintu sebelah wahana</b><span>Trans Studio Mall dan theme park ada di kompleks yang sama. Tidak perlu antar-jemput panjang.</span></article>
+            <article class="pill"><b>Kamar yang gampang</b><span>Standard, Superior, dan Executive. Pilihan kasur king atau twin, Wi-Fi, dan sarapan yang jelas.</span></article>
+            <article class="pill"><b>Rapat tanpa kaku</b><span>13 meeting room plus 1 ballroom untuk training, ulang tahun, dan gathering.</span></article>
+            <article class="pill"><b>Hijau, tetap ceria</b><span>Green Key. Cerita keberlanjutan tetap ada, tanpa mengalahkan suasana staycation.</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="kamar">
+        <div class="wrap">
+          <div class="sec-h">
+            <h2>Kamar</h2>
+            <p class="note">Tiga tipe yang sudah hidup di situs vendor. Nanti jadi custom post di WordPress.</p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="ph">Foto Standard · 18 m²</div>
+              <div class="body">
+                <h3>Standard</h3>
+                <p class="meta">2 dewasa · 18 m² · king atau 2 single · Wi-Fi · TV 32"</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="ph">Foto Superior · lantai tinggi</div>
+              <div class="body">
+                <h3>Superior</h3>
+                <p class="meta">2 dewasa · 18 m² · city view · mini bar · Smart TV 42"</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="ph">Foto Executive · 40 m²</div>
+              <div class="body">
+                <h3>Executive</h3>
+                <p class="meta">4 dewasa · 40 m² · ruang tamu terpisah · Smart TV 50"</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="penawaran">
+        <div class="wrap">
+          <div class="sec-h">
+            <h2>Paket yang sudah dikenal tamu</h2>
+            <p class="note">Nama paket vendor dipertahankan supaya reservasi yang sudah jalan tidak putus.</p>
+          </div>
+          <div class="split">
+            <article class="ticket">
+              <div class="kicker">Paling sering dicari</div>
+              <h3>Room Vaganza</h3>
+              <ul class="perks">
+                <li>1 malam Standard Room</li>
+                <li>Sarapan buffet untuk 2</li>
+                <li>Tiket Trans Studio Bandung</li>
+              </ul>
+              <p class="price">Harga menyusul dari hotel · slot “mulai dari”</p>
+            </article>
+            <article class="ticket">
+              <div class="kicker">Untuk keluarga</div>
+              <h3>Family Staycation</h3>
+              <ul class="perks">
+                <li>1 malam Executive Room</li>
+                <li>Sarapan</li>
+                <li>Tiket Trans Studio Bandung</li>
+              </ul>
+              <p>Cocok 4 orang. Living room terpisah supaya koper dan oleh-oleh tidak memenuhi kasur.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="main">
+        <div class="wrap band">
+          <div>
+            <h2>Main dulu, kamarnya di sebelah.</h2>
+            <p>Blok ini menggantikan “Experiences Around Us” milik The Trans / Jakarta, tapi isinya dipusatkan ke Trans Studio Bandung dan Trans Studio Mall. Destinasi Bandung lain jadi daftar sekunder.</p>
+            <div class="chips" style="margin-top:12px">
+              <span>Trans Studio Bandung</span>
+              <span>Trans Studio Mall</span>
+              <span>The Trans Luxury Hotel · sister</span>
+              <span>Masjid Al Jabbar · jarak tempuh menyusul</span>
+            </div>
+          </div>
+          <div class="ph" style="border-radius:20px;min-height:180px">Foto wahana / mall, bukan stock pantai</div>
+        </div>
+      </section>
+
+      <section id="makan">
+        <div class="wrap">
+          <div class="sec-h">
+            <h2>Makan, gerak, kumpul</h2>
+            <p class="note">Outlet dan venue belum lengkap di situs vendor. Siapkan field kosong yang hotel bisa isi sendiri.</p>
+          </div>
+          <div class="cards">
+            <article class="card"><div class="ph">Restoran</div><div class="body"><h3>Sarapan &amp; all day</h3><p class="meta">Nama outlet, jam, dan menu andalan diisi hotel.</p></div></article>
+            <article class="card"><div class="ph">Ballroom</div><div class="body"><h3>1 ballroom</h3><p class="meta">Kapasitas, denah, dan setup menyusul dari tim banquet.</p></div></article>
+            <article class="card"><div class="ph">Meeting</div><div class="body"><h3>13 ruang rapat</h3><p class="meta">Daftar ruang, luas, dan kapasitas per setup.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="sec-h"><h2>Galeri</h2><p class="note">Filter kategori sama seperti sister site: kamar, makan, venue, sekitar.</p></div>
+          <div class="mosaic">
+            <div class="ph wide">Kamar</div>
+            <div class="ph">Sarapan</div>
+            <div class="ph">Ballroom</div>
+            <div class="ph">Kolam / gym</div>
+            <div class="ph">Wahana</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lokasi">
+        <div class="wrap loc">
+          <div>
+            <h2>Lokasi &amp; kontak</h2>
+            <p>Jl. Gatot Subroto No. 289, Bandung, Jawa Barat. Satu koridor dengan The Trans Luxury Hotel Bandung.</p>
+            <p><strong>WhatsApp</strong> +62 811 2110 0801</p>
+            <p class="meta">Email reservasi dan mesin booking corporate menyusul saat cutover. Jangan mengarah ke form vendor lama.</p>
+            <a class="book" href="https://wa.me/6281121100801">Chat hotel</a>
+          </div>
+          <div class="map">Peta · Gatot Subroto 289</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap foot">
+        <div>
+          <strong>ibis Bandung Trans Studio</strong>
+          <p>Bagian dari keluarga Trans Hotel di kompleks Gatot Subroto. Nada lebih playful, data dan modul tetap satu keluarga dengan situs corporate.</p>
+        </div>
+        <div>
+          <strong>Sister brand</strong>
+          <p><a href="https://thetranshotel.com/">The Trans Luxury Hotel Bandung</a><br>
+          <a href="https://transhoteljakarta.com/">Trans Hotel Jakarta</a><br>
+          <a href="https://thetranshotelsurabaya.com/">The Trans Hotel Surabaya</a><br>
+          <a href="https://fourstarbytranshotel.com/">Four Star by Trans Hotel</a></p>
+        </div>
+        <div>
+          <strong>Tamu</strong>
+          <p>Kamar<br>Penawaran<br>Galeri<br>Lokasi</p>
+        </div>
+        <div>
+          <strong>Tetap ada</strong>
+          <p>Green Key<br>THG App / Allo Bank bila kampanye grup aktif<br>Bahasa ID + EN</p>
+        </div>
+      </div>
+      <div class="wrap fine">Arah desain untuk presentasi. Bukan situs produksi. Konten harga, nama outlet, dan jam operasional dikunci hotel sebelum launch.</div>
+    </footer>
+  </div>
+
+  <div class="wire">
+    <div class="wrap">
+      <section>
+        <h2>Peta situs</h2>
+        <p>Home adalah satu halaman panjang, sama seperti sister brand. Halaman dalam hanya untuk tipe yang butuh detail.</p>
+        <div class="frame">
+          <header class="f"><strong>Sitemap</strong><span>WP pages + CPT</span></header>
+          <div class="row c4">
+            <div class="box">Home</div>
+            <div class="box">Kamar → single room</div>
+            <div class="box">Penawaran → single offer</div>
+            <div class="box">Makan</div>
+            <div class="box">Acara &amp; rapat</div>
+            <div class="box">Fasilitas</div>
+            <div class="box">Galeri</div>
+            <div class="box">Lokasi &amp; kontak</div>
+          </div>
+          <p class="anno">Global: header, tombol Pesan, footer sister hotel, bahasa, WhatsApp. Tidak ada popup pemaksa.</p>
+        </div>
+
+        <h2>Wireframe halaman</h2>
+
+        <div class="frame">
+          <header class="f"><strong>01 · Home</strong><span>urutan blok = urutan sister site</span></header>
+          <div class="box">Bar atas: bahasa ID/EN · telepon · label Green Key</div>
+          <div class="row c2" style="margin-top:8px">
+            <div class="box">Logo ibis + nama properti</div>
+            <div class="box">Menu: Kamar, Penawaran, Trans Studio, Makan, Acara, Galeri, Lokasi + tombol Pesan</div>
+          </div>
+          <div class="box tall" style="margin-top:8px">Hero: judul playful, 1 kalimat, 2 CTA, foto keluarga/wahana, stiker angka 547</div>
+          <div class="row c4">
+            <div class="box">Pillar wahana</div>
+            <div class="box">Pillar kamar</div>
+            <div class="box">Pillar acara</div>
+            <div class="box">Pillar Green Key</div>
+          </div>
+          <div class="row c3">
+            <div class="box tall">Kartu Standard</div>
+            <div class="box tall">Kartu Superior</div>
+            <div class="box tall">Kartu Executive</div>
+          </div>
+          <div class="row c2">
+            <div class="box tall">Room Vaganza</div>
+            <div class="box tall">Family Staycation</div>
+          </div>
+          <div class="box tall">Blok Trans Studio + chip sekitar</div>
+          <div class="row c3">
+            <div class="box">Makan</div>
+            <div class="box">Ballroom</div>
+            <div class="box">Meeting</div>
+          </div>
+          <div class="box">Galeri filter</div>
+          <div class="row c2">
+            <div class="box tall">Alamat, WA, email</div>
+            <div class="box tall">Peta</div>
+          </div>
+        </div>
+
+        <div class="frame">
+          <header class="f"><strong>02 · Single kamar</strong><span>CPT room</span></header>
+          <div class="box">Judul tipe + kapasitas + luas</div>
+          <div class="row c2">
+            <div class="box tall">Galeri kamar</div>
+            <div class="box tall">Fasilitas kamar · pilihan bed · CTA Pesan dengan parameter tipe</div>
+          </div>
+          <div class="box">Kamar lain</div>
+        </div>
+
+        <div class="frame">
+          <header class="f"><strong>03 · Single penawaran</strong><span>CPT offer</span></header>
+          <div class="row c2">
+            <div class="box tall">Foto paket</div>
+            <div class="box tall">Nama, harga “mulai dari”, isi paket, masa menginap, syarat, tombol booking</div>
+          </div>
+        </div>
+
+        <div class="frame">
+          <header class="f"><strong>04 · Makan</strong><span>CPT outlet</span></header>
+          <div class="box">Daftar outlet: nama, jam, deskripsi pendek, foto</div>
+          <div class="box">Detail: menu PDF atau daftar andalan yang diunggah hotel</div>
+        </div>
+
+        <div class="frame">
+          <header class="f"><strong>05 · Acara</strong><span>CPT venue</span></header>
+          <div class="row c2">
+            <div class="box tall">Ballroom: luas, kapasitas, setup</div>
+            <div class="box tall">Meeting rooms: tabel ruang</div>
+          </div>
+          <div class="box">Form RFP singkat: nama, tanggal, jumlah tamu, tipe acara, WA. Masuk ke email banquet.</div>
+        </div>
+
+        <div class="frame">
+          <header class="f"><strong>06 · Galeri &amp; lokasi</strong></div>
+          <div class="row c2">
+            <div class="box tall">Filter kategori + grid foto</div>
+            <div class="box tall">Peta, jarak tempuh, parkir, akses dari wahana</div>
+          </div>
+        </div>
+
+        <h2>Yang diturunkan dari sister brand</h2>
+        <table>
+          <thead><tr><th>Pola corporate</th><th>Dipakai di IBTS</th><th>Beda nadanya</th></tr></thead>
+          <tbody>
+            <tr><td>Hero + satu janji</td><td>Ya</td><td>Janji soal main, bukan “crafted elegance”</td></tr>
+            <tr><td>Signatures 4–5 pilar</td><td>4 pilar</td><td>Stiker dan warna blok, bukan kartu mewah</td></tr>
+            <tr><td>The Art of Stay</td><td>Diganti “Kamar”</td><td>Fakta luas dan kasur di atas kopi</td></tr>
+            <tr><td>Offers “mulai dari”</td><td>Ya, Room Vaganza &amp; Family Staycation</td><td>Bentuk tiket</td></tr>
+            <tr><td>Venue + dining + gallery + map</td><td>Ya</td><td>Field yang belum ada dikosongkan, hotel yang mengisi</td></tr>
+            <tr><td>Experiences around us</td><td>Dipusatkan Trans Studio</td><td>Wahana adalah produk utama, bukan lampiran</td></tr>
+            <tr><td>Footer sister + kontak</td><td>Ya</td><td>Tetap mengarah ke thetranshotel.com di sebelah</td></tr>
+            <tr><td>Bank Mega / Allo / THG App</td><td>Slot kampanye</td><td>Hanya tampil bila promo grup aktif</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Model konten untuk wp-admin</h2>
+        <table>
+          <thead><tr><th>Modul</th><th>Siapa yang mengedit</th><th>Field</th></tr></thead>
+          <tbody>
+            <tr><td>Pengaturan properti</td><td>Hotel</td><td>Alamat, telepon, WhatsApp, email, link booking, jam check-in</td></tr>
+            <tr><td>Kamar</td><td>Hotel</td><td>Nama, luas, kapasitas, bed, fasilitas, galeri, urutan</td></tr>
+            <tr><td>Penawaran</td><td>Hotel / revenue</td><td>Nama, harga mulai, isi, tanggal berlaku, syarat, foto</td></tr>
+            <tr><td>Outlet</td><td>F&amp;B</td><td>Nama, jam, deskripsi, foto</td></tr>
+            <tr><td>Venue</td><td>Banquet</td><td>Nama, luas, kapasitas, setup, foto, brosur</td></tr>
+            <tr><td>Sekitar</td><td>Hotel</td><td>Nama, waktu tempuh, foto, tautan</td></tr>
+            <tr><td>Galeri</td><td>Hotel</td><td>Foto + kategori</td></tr>
+            <tr><td>Halaman statis</td><td>Corporate dulu, lalu hotel</td><td>Tentang, Green Key, kebijakan</td></tr>
+          </tbody>
+        </table>
+        <p class="anno">Editor cukup judul, isi, gambar, dan urutan. Tidak ada layout builder yang berbeda-beda per halaman, supaya serah terima tidak bergantung pada desainer.</p>
+
+        <h2>Arah visual</h2>
+        <div class="row c3">
+          <div class="box"><strong>Warna</strong><br>Merah ibis #E10600, krim #FFF4EA, kuning tiket #FFC857, mint #1AA6A6, tinta #1C1714. Hindari emas dan serif luxury milik The Trans.</div>
+          <div class="box"><strong>Huruf</strong><br>Nunito untuk judul (bulat, playful). Outfit untuk teks. Keduanya gratis dan aman untuk tema WordPress.</div>
+          <div class="box"><strong>Bentuk</strong><br>Sudut 24–36px, kartu tiket putus-putus, stiker miring. Foto manusia dan wahana, bukan lobi marmer.</div>
+        </div>
+        <p class="anno">Logo ibis tetap mengikuti pedoman Accor. Bentuk bantal di mockup ini hanya penanda, bukan pengganti logo resmi.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-set]");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.dataset.mode = btn.dataset.set;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    const burger = document.querySelector(".burger");
+    const panel = document.getElementById("menu-panel");
+    burger.addEventListener("click", () => {
+      const open = panel.classList.toggle("open");
+      burger.setAttribute("aria-expanded", String(open));
+    });
+    panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+      panel.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    }));
+  </script>
+</body>
+</html>
