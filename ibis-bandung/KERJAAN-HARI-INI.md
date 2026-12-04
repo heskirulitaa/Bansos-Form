@@ -16,6 +16,11 @@ Properti: ibis Bandung Trans Studio (IBTS). Situs sekarang masih milik vendor di
 4. Menyusun desain homepage di `ibis-bandung/index.html` (mode Desain), dengan modul yang masih sejajar sister brand supaya serah terima CMS tidak mulai dari nol.
 5. Menyusun wireframe sitemap, home, single kamar, single penawaran, makan, acara, galeri, dan lokasi (mode Wireframe di file yang sama).
 6. Menuliskan model konten wp-admin: properti, kamar, penawaran, outlet, venue, sekitar, galeri, halaman statis, plus siapa di hotel yang mengedit.
+7. Mengekspor artboard gambar (setara frame Figma) ke `ibis-bandung/frames/`:
+   - `01-desain-desktop.png`
+   - `02-desain-mobile.png`
+   - `03-wireframe-desktop.png`
+   - `04-wireframe-mobile.png`
 
 ## Belum dikerjakan (bukan hari ini)
 
